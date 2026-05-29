@@ -28,13 +28,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Sanitization gate (no source-internal references)
-        run: |
-          set -e
-          if grep -RInE '\.cpp\b|Source/' src/content/docs/ ; then
-            echo "::error::Source-internal reference found in docs (.cpp / Source/). Sanitize before merging."
-            exit 1
-          fi
+      - name: Sanitization gate (no source-internal / secret / private references)
+        run: bash scripts/sanitize-check.sh
 
       - name: Install dependencies
         run: npm ci

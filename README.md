@@ -46,4 +46,19 @@ public/
 
 ## Sanitization rule
 
-This site documents the public surface of the plugin only. No `.cpp` / `.h` filenames, no source-line citations, no `Source/` paths. The build CI fails if any of those slip into a markdown file.
+This site documents the public, customer-facing surface of the plugin only. The
+plugin's C++ is proprietary and is never published here. Forbidden in any
+committed file: C++ source filenames, engine source-tree paths, plugin class
+names, plugin build-system files/flags, internal project codenames, private repo
+references, customer names, local filesystem paths, internal tooling, and any
+secret or API key.
+
+The gate is `scripts/sanitize-check.sh`. Run it locally before pushing:
+
+```bash
+bash scripts/sanitize-check.sh
+```
+
+CI runs the same script before every build (`.github/workflows/deploy.yml`); a
+hit fails the deploy. Internal-only material that gets pulled out of this repo is
+archived separately and never published.
