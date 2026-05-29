@@ -112,14 +112,6 @@ const wave = Array.from({ length: 32 }, (_, i) => 8 + Math.abs(Math.sin(i * 0.45
 					<div class="mb-4 text-[11px] font-semibold tracking-[0.14em] text-ad-fog uppercase">{t('AvatarDirector plugin', 'Plugin AvatarDirector')}</div>
 					<div class="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[14px] border border-white/[0.10] p-5"
 					     style="background:var(--ad-void);">
-						<svg aria-hidden viewBox="0 0 200 280" class="absolute inset-0 h-full w-full" style="opacity:0.18;">
-							<path d="M 0 60 H 80 V 120 H 200" stroke="var(--ad-cyan)"   stroke-width="1" fill="none"/>
-							<path d="M 0 180 H 60 V 140 H 200" stroke="var(--ad-violet)" stroke-width="1" fill="none"/>
-							<circle cx="80" cy="60"  r="2" fill="var(--ad-cyan)"/>
-							<circle cx="80" cy="120" r="2" fill="var(--ad-cyan)"/>
-							<circle cx="60" cy="180" r="2" fill="var(--ad-violet)"/>
-							<circle cx="60" cy="140" r="2" fill="var(--ad-violet)"/>
-						</svg>
 						<div class="relative z-10">
 							<div class="mb-1.5 font-mono text-[10px] tracking-[0.08em] text-ad-fog">STAGE 1 · DECODE HEADER</div>
 							<div class="font-mono text-[13px] text-white">{t('5-byte read · type + LE length', 'Lectura de 5 bytes · type + length LE')}</div>
