@@ -135,6 +135,8 @@ Same `microexpression` command, but these drive head bone rotation instead of fa
 
 Plays a montage-based body/head animation. **The gesture names are project-defined** — each name must be mapped to a montage in the character Blueprint in the editor. A name with no mapping is a silent no-op, not an error. Ask whoever set up the character for the configured list.
 
+> **Setup required — not native.** Unlike emotions and microexpressions (which are native to MetaHuman and need no setup), full-body montages require project setup and the montage assets are **not bundled with the plugin**. You supply your own montages and map them on your character; the demo project includes example mappings to build from.
+
 | Field | Type | Req | Default | Notes |
 |---|---|---|---|---|
 | `type` | string | required | | `"anim_gesture"` |

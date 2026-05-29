@@ -23,12 +23,20 @@ const gestures: Array<[string, string, string]> = [
 		<h2 class="ad-display mt-3 mb-3 text-white" style="font-size:36px;font-weight:700;">
 			{t('Full-body montages,', 'Montages de cuerpo completo,')} <span class="ad-grad-text">{t('not just talking heads.', 'no sólo cabezas parlantes.')}</span>
 		</h2>
-		<p class="m-0 mb-10 max-w-[640px] text-base leading-[1.65] text-ad-fog">
+		<p class="m-0 mb-5 max-w-[640px] text-base leading-[1.65] text-ad-fog">
 			{t(
 				'Trigger named gestures by string with an intensity multiplier. Sequence them and blend them with the talking-head animation in real time.',
 				'Dispará gestos por nombre con un multiplicador de intensidad. Secuenciálos y mezclálos con la animación de habla en tiempo real.'
 			)}
 		</p>
+
+		<div class="mb-10 max-w-[680px] rounded-xl border-l-2 px-4 py-3 text-[13px] leading-[1.6]"
+		     style="border-left-color:var(--ad-amber);background:rgba(255,184,77,0.06);color:var(--ad-fog);">
+			{t(
+				'Heads-up on setup: emotions and the 33 microexpressions are native to MetaHuman — they work with zero scene setup. Full-body montages are different: they need project setup, and the montage assets are not bundled with the plugin. You map your own montages on your character; the names below are examples from the demo project.',
+				'Sobre el setup: las emociones y las 33 microexpresiones son nativas de MetaHuman — funcionan sin ningún setup en la escena. Los montages de cuerpo completo son distintos: necesitan setup en el proyecto, y los assets de montage no vienen incluidos en el plugin. Vos mapeás tus propios montages en tu personaje; los nombres de abajo son ejemplos del proyecto demo.'
+			)}
+		</div>
 
 		<div class="grid gap-7 lg:grid-cols-[1.4fr_1fr]">
 			<!-- Code sample -->

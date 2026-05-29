@@ -135,6 +135,8 @@ Mismo comando `microexpression`, pero estos manejan rotación del hueso de cabez
 
 Reproduce un montage de animación de cuerpo/cabeza. **Los nombres de gesto son definidos por el proyecto** — cada nombre tiene que estar mapeado a un montage en el Blueprint del personaje, en el editor. Un nombre sin mapeo es un no-op silencioso, no un error. Pidan la lista de nombres configurados a quien armó el personaje.
 
+> **Necesita setup — no es nativo.** A diferencia de las emociones y microexpresiones (que son nativas de MetaHuman y no necesitan setup), los montages de cuerpo completo requieren setup en el proyecto y los assets de montage **no vienen incluidos en el plugin**. Vos aportás tus propios montages y los mapeás en tu personaje; el proyecto demo incluye mapeos de ejemplo para arrancar.
+
 | Campo | Tipo | Req | Default | Notas |
 |---|---|---|---|---|
 | `type` | string | requerido | | `"anim_gesture"` |
