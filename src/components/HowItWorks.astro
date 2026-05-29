@@ -100,11 +100,18 @@ const wave = Array.from({ length: 32 }, (_, i) => 8 + Math.abs(Math.sin(i * 0.45
 					</div>
 				</div>
 
-				<!-- Connector 1 -->
-				<div class="relative flex flex-col items-center justify-center px-2" data-connector="1">
-					<div class="hiw-line h-px w-full" style="background:var(--ad-hairline);"></div>
-					<div class="hiw-dot pointer-events-none absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full"></div>
-					<svg width="14" height="10" class="absolute -right-[1px] top-1/2 -translate-y-1/2"><path class="hiw-arrow" d="M 0 0 L 12 5 L 0 10" fill="none" stroke="var(--ad-hairline)" stroke-width="1.5"/></svg>
+				<!-- Connector 1 — two route lanes (cyan: audio→lip-sync, violet: json→animator) -->
+				<div class="relative px-2" data-connector="1">
+					<div class="hiw-lane absolute inset-x-2" data-lane="cyan" style="top:42%;">
+						<div class="hiw-line h-px w-full"></div>
+						<span class="hiw-dot pointer-events-none absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full"></span>
+						<svg width="12" height="9" class="absolute -right-[2px] top-1/2 -translate-y-1/2"><path class="hiw-arrow" d="M 0 0 L 10 4.5 L 0 9" fill="none" stroke-width="1.5"/></svg>
+					</div>
+					<div class="hiw-lane absolute inset-x-2" data-lane="violet" style="top:60%;">
+						<div class="hiw-line h-px w-full"></div>
+						<span class="hiw-dot pointer-events-none absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full"></span>
+						<svg width="12" height="9" class="absolute -right-[2px] top-1/2 -translate-y-1/2"><path class="hiw-arrow" d="M 0 0 L 10 4.5 L 0 9" fill="none" stroke-width="1.5"/></svg>
+					</div>
 				</div>
 
 				<!-- Column 2: Plugin -->
@@ -143,11 +150,18 @@ const wave = Array.from({ length: 32 }, (_, i) => 8 + Math.abs(Math.sin(i * 0.45
 					</div>
 				</div>
 
-				<!-- Connector 2 -->
-				<div class="relative flex flex-col items-center justify-center px-2" data-connector="2">
-					<div class="hiw-line h-px w-full" style="background:var(--ad-hairline);"></div>
-					<div class="hiw-dot pointer-events-none absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full"></div>
-					<svg width="14" height="10" class="absolute -right-[1px] top-1/2 -translate-y-1/2"><path class="hiw-arrow" d="M 0 0 L 12 5 L 0 10" fill="none" stroke="var(--ad-hairline)" stroke-width="1.5"/></svg>
+				<!-- Connector 2 — two route lanes (cyan: lip-sync→viseme, violet: animator→emotion) -->
+				<div class="relative px-2" data-connector="2">
+					<div class="hiw-lane absolute inset-x-2" data-lane="cyan" style="top:42%;">
+						<div class="hiw-line h-px w-full"></div>
+						<span class="hiw-dot pointer-events-none absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full"></span>
+						<svg width="12" height="9" class="absolute -right-[2px] top-1/2 -translate-y-1/2"><path class="hiw-arrow" d="M 0 0 L 10 4.5 L 0 9" fill="none" stroke-width="1.5"/></svg>
+					</div>
+					<div class="hiw-lane absolute inset-x-2" data-lane="violet" style="top:60%;">
+						<div class="hiw-line h-px w-full"></div>
+						<span class="hiw-dot pointer-events-none absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full"></span>
+						<svg width="12" height="9" class="absolute -right-[2px] top-1/2 -translate-y-1/2"><path class="hiw-arrow" d="M 0 0 L 10 4.5 L 0 9" fill="none" stroke-width="1.5"/></svg>
+					</div>
 				</div>
 
 				<!-- Column 3: Avatar (live video) -->
@@ -256,30 +270,38 @@ const wave = Array.from({ length: 32 }, (_, i) => 8 + Math.abs(Math.sin(i * 0.45
 		background: radial-gradient(80% 80% at 50% 50%, rgba(108,92,255,0.22), transparent 70%);
 	}
 
-	/* Connectors active per beat */
-	[data-howitworks][data-beat="0"] [data-connector="1"] .hiw-line,
-	[data-howitworks][data-beat="2"] [data-connector="1"] .hiw-line,
-	[data-howitworks][data-beat="1"] [data-connector="2"] .hiw-line,
-	[data-howitworks][data-beat="3"] [data-connector="2"] .hiw-line { background: var(--ad-cyan); transition: background 0.4s ease; }
-	[data-howitworks][data-beat="2"] [data-connector="1"] .hiw-line,
-	[data-howitworks][data-beat="3"] [data-connector="2"] .hiw-line { background: var(--ad-violet); }
+	/* Two route lanes per connector. Resting state: both lanes faintly tinted in
+	   their route colour so the two paths read even without the animation.
+	   cyan  = audio → lip-sync → viseme | violet = json → animator → emotion */
+	.hiw-lane .hiw-line  { transition: background 0.4s ease; }
+	.hiw-lane .hiw-arrow { transition: stroke 0.4s ease; }
+	.hiw-lane .hiw-dot   { left: 0; opacity: 0; transition: opacity 0.3s ease; }
+	[data-lane="cyan"]   .hiw-line  { background: rgba(0,209,255,0.22); }
+	[data-lane="violet"] .hiw-line  { background: rgba(108,92,255,0.22); }
+	[data-lane="cyan"]   .hiw-arrow { stroke: rgba(0,209,255,0.30); }
+	[data-lane="violet"] .hiw-arrow { stroke: rgba(108,92,255,0.30); }
 
-	[data-howitworks][data-beat="0"] [data-connector="1"] .hiw-arrow,
-	[data-howitworks][data-beat="2"] [data-connector="1"] .hiw-arrow,
-	[data-howitworks][data-beat="1"] [data-connector="2"] .hiw-arrow,
-	[data-howitworks][data-beat="3"] [data-connector="2"] .hiw-arrow { stroke: var(--ad-cyan); }
-	[data-howitworks][data-beat="2"] [data-connector="1"] .hiw-arrow,
-	[data-howitworks][data-beat="3"] [data-connector="2"] .hiw-arrow { stroke: var(--ad-violet); }
-
-	[data-howitworks][data-beat="0"] [data-connector="1"] .hiw-dot,
-	[data-howitworks][data-beat="2"] [data-connector="1"] .hiw-dot,
-	[data-howitworks][data-beat="1"] [data-connector="2"] .hiw-dot,
-	[data-howitworks][data-beat="3"] [data-connector="2"] .hiw-dot {
+	/* Active cyan lane: connector 1 on beat 0 (audio in), connector 2 on beat 1 (viseme out) */
+	[data-howitworks][data-beat="0"] [data-connector="1"] [data-lane="cyan"] .hiw-line,
+	[data-howitworks][data-beat="1"] [data-connector="2"] [data-lane="cyan"] .hiw-line { background: var(--ad-cyan); }
+	[data-howitworks][data-beat="0"] [data-connector="1"] [data-lane="cyan"] .hiw-arrow,
+	[data-howitworks][data-beat="1"] [data-connector="2"] [data-lane="cyan"] .hiw-arrow { stroke: var(--ad-cyan); }
+	[data-howitworks][data-beat="0"] [data-connector="1"] [data-lane="cyan"] .hiw-dot,
+	[data-howitworks][data-beat="1"] [data-connector="2"] [data-lane="cyan"] .hiw-dot {
+		opacity: 1; background: var(--ad-cyan); box-shadow: 0 0 8px var(--ad-cyan);
 		animation: hiw-travel 1.05s linear infinite;
-		background: var(--ad-cyan); box-shadow: 0 0 8px var(--ad-cyan);
 	}
-	[data-howitworks][data-beat="2"] [data-connector="1"] .hiw-dot,
-	[data-howitworks][data-beat="3"] [data-connector="2"] .hiw-dot { background: var(--ad-violet); box-shadow: 0 0 8px var(--ad-violet); }
+
+	/* Active violet lane: connector 1 on beat 2 (json in), connector 2 on beat 3 (emotion out) */
+	[data-howitworks][data-beat="2"] [data-connector="1"] [data-lane="violet"] .hiw-line,
+	[data-howitworks][data-beat="3"] [data-connector="2"] [data-lane="violet"] .hiw-line { background: var(--ad-violet); }
+	[data-howitworks][data-beat="2"] [data-connector="1"] [data-lane="violet"] .hiw-arrow,
+	[data-howitworks][data-beat="3"] [data-connector="2"] [data-lane="violet"] .hiw-arrow { stroke: var(--ad-violet); }
+	[data-howitworks][data-beat="2"] [data-connector="1"] [data-lane="violet"] .hiw-dot,
+	[data-howitworks][data-beat="3"] [data-connector="2"] [data-lane="violet"] .hiw-dot {
+		opacity: 1; background: var(--ad-violet); box-shadow: 0 0 8px var(--ad-violet);
+		animation: hiw-travel 1.05s linear infinite;
+	}
 	@keyframes hiw-travel {
 		from { left: 0%; }
 		to   { left: 100%; }
