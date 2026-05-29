@@ -79,9 +79,9 @@ Gesto discreto con duración — se dispara una vez, corre un envelope attack �
 | `intensity` | float | opcional | `1.0` | Fuerza, `0.0`–`1.0`. |
 | `duration_ms` | float | opcional | `300` | Duración del sustain en milisegundos. El tiempo total es attack + sustain + decay (attack/decay son constantes por expresión). |
 
-Hay **31** microexpresiones built-in: **25 faciales** (manejan curvas ARKit de cara) más **6 gestos de cabeza** (manejan rotación del hueso de cabeza).
+Hay **33** microexpresiones built-in: **27 faciales** (manejan curvas ARKit de cara) más **6 gestos de cabeza** (manejan rotación del hueso de cabeza).
 
-### Expresiones faciales (25)
+### Expresiones faciales (27)
 
 | Nombre | Zona | Lee como |
 |---|---|---|

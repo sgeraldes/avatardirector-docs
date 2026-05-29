@@ -14,7 +14,7 @@ A single backend connection feeds the avatar everything it needs. The plugin mar
 
 - TCP command + audio on port `4500` (configurable via `-AvatarPort=N` on the game command line).
 - PCM audio forwarded to on-device ML lip-sync (CPU ONNX, with optional mood model).
-- 9 emotions × 31 microexpressions (25 facial + 6 head gestures) × body-gesture montages, sequenced through a single state machine.
+- 9 emotions × 33 microexpressions (27 facial + 6 head gestures) × body-gesture montages, sequenced through a single state machine.
 - Autonomous gaze FSM plus look-at targeting for idle and conversational behaviour.
 - Optional integration with companion plugins (auto-detected, hidden when absent).
 

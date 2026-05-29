@@ -79,9 +79,9 @@ A discrete, timed gesture — fires once, plays through an attack → sustain �
 | `intensity` | float | optional | `1.0` | Strength, `0.0`–`1.0`. |
 | `duration_ms` | float | optional | `300` | Sustain duration in milliseconds. Total time is attack + sustain + decay (attack/decay are per-expression constants). |
 
-There are **31** built-in microexpressions: **25 facial** (driving ARKit face curves) plus **6 head gestures** (driving head bone rotation).
+There are **33** built-in microexpressions: **27 facial** (driving ARKit face curves) plus **6 head gestures** (driving head bone rotation).
 
-### Facial expressions (25)
+### Facial expressions (27)
 
 | Name | Zone | Reads as |
 |---|---|---|

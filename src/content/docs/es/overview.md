@@ -14,7 +14,7 @@ Una sola conexión de backend alimenta al avatar con todo lo que necesita. El pl
 
 - Comandos y audio TCP en el puerto `4500` (configurable con `-AvatarPort=N` en la línea de comandos del juego).
 - Audio PCM enviado al lip-sync ML on-device (ONNX en CPU, con modelo mood opcional).
-- 9 emociones × 31 microexpresiones (25 faciales + 6 gestos de cabeza) × montages de gestos corporales, secuenciados por una sola máquina de estados.
+- 9 emociones × 33 microexpresiones (27 faciales + 6 gestos de cabeza) × montages de gestos corporales, secuenciados por una sola máquina de estados.
 - FSM de mirada autónoma más look-at explícito para comportamiento idle y conversacional.
 - Integración opcional con plugins compañeros (detectada automáticamente, oculta cuando no están).
 
