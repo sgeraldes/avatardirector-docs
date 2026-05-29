@@ -118,11 +118,17 @@ const wave = Array.from({ length: 32 }, (_, i) => 8 + Math.abs(Math.sin(i * 0.45
 						</div>
 						<div class="relative z-10">
 							<div class="mb-1.5 font-mono text-[10px] tracking-[0.08em] text-ad-fog">STAGE 2 · ROUTE</div>
-							<div class="grid grid-cols-2 gap-2">
-								<div class="hiw-pill rounded-lg border px-2.5 py-2 text-center font-mono text-[11px] transition-all" data-pill="cyan"
-								     style="border-color:var(--ad-hairline);background:transparent;color:var(--ad-fog);">Lip-sync</div>
-								<div class="hiw-pill rounded-lg border px-2.5 py-2 text-center font-mono text-[11px] transition-all" data-pill="violet"
-								     style="border-color:var(--ad-hairline);background:transparent;color:var(--ad-fog);">Animator</div>
+							<div class="flex flex-col gap-2">
+								<div class="hiw-pill flex items-center justify-between rounded-lg border px-2.5 py-2 font-mono text-[11px] transition-all" data-pill="cyan"
+								     style="border-color:var(--ad-hairline);background:transparent;color:var(--ad-fog);">
+									<span class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--ad-cyan);"></span>Lip-sync</span>
+									<span class="text-[9px] tracking-[0.06em] opacity-60">audio → viseme</span>
+								</div>
+								<div class="hiw-pill flex items-center justify-between rounded-lg border px-2.5 py-2 font-mono text-[11px] transition-all" data-pill="violet"
+								     style="border-color:var(--ad-hairline);background:transparent;color:var(--ad-fog);">
+									<span class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--ad-violet);"></span>Animator</span>
+									<span class="text-[9px] tracking-[0.06em] opacity-60">{t('JSON → emotion', 'JSON → emoción')}</span>
+								</div>
 							</div>
 						</div>
 						<div class="relative z-10">
