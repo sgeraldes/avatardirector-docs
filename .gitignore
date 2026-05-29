@@ -23,3 +23,6 @@ pnpm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# internal planning / design specs must never be published to the public site
+/docs/
