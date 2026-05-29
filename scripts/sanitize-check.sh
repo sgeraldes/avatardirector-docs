@@ -12,52 +12,62 @@
 #
 # Exit 0 = clean. Exit 1 = a forbidden pattern was found (printed with file:line).
 #
-# NOTE: this script is intentionally excluded from its own scan — it necessarily
-# contains the very patterns it forbids.
+# This script intentionally does NOT enumerate the sensitive terms in plaintext
+# (that would itself leak the codenames/customer name in a public file). The
+# specific needles live base64-encoded in scripts/sanitize-denylist.b64 and are
+# decoded at runtime. Only generic, non-revealing structural patterns are inline.
+# This script and the denylist file are excluded from their own scan.
 
 set -u
 
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DENYLIST="$HERE/sanitize-denylist.b64"
+
 # Paths that become (or feed) the published site. scripts/ is deliberately NOT
-# scanned: it holds this gate's own pattern definitions.
+# scanned: it holds this gate plus the (encoded) denylist.
 SCAN_PATHS=(src astro.config.mjs README.md)
 
-# Each entry: "Human label::extended-regex"
-# Patterns are extended POSIX regex (grep -E). Backslashes are doubled for the
-# shell. Keep these SPECIFIC — broad patterns (e.g. any U-prefixed word) would
-# false-positive on legitimate prose and observable log lines.
-PATTERNS=(
-  "internal project codename (<ProjectName>)::<ProjectName>"
-  "internal working-repo name (<ProjectName>)::<ProjectName>"
-  "customer name (the integrator)::the integrator"
+FAIL=0
+
+report() {
+  # $1 = label, $2 = matches
+  echo "::error::Sanitization gate hit — $1"
+  echo "$2"
+  echo
+  FAIL=1
+}
+
+# --- Generic structural patterns (reveal nothing specific) -------------------
+# label::extended-regex
+STRUCTURAL=(
   "C++ source filename (.cpp)::\.cpp\b"
   "UE build target file (.Build.cs)::\.Build\.cs\b"
   "UE build target file (.Target.cs)::\.Target\.cs\b"
-  "shipping-log build flag::shipping-logging-flag"
-  "unique-build-env build flag::unique-build-env"
   "engine source-tree path (Source/)::(^|[^a-zA-Z])Source/"
-  "internal build tool (build_manager)::build_manager"
-  "internal launcher tool (launcher.py)::launcher\.py"
-  "internal sync tool (sync_to_)::sync_to_"
-  "plugin C++ class name::\b(the AvatarDirector component|the network manager|FTCPListenerWorker|FMicroExpressionEngine|AAvatarDirectorActor|the debug-overlay node|FPluginReflectionBridge|UProceduralAudioCaptureComponent|FAnimNode_ApplyMECurves|UAvatarHeadPostProcessAnimInstance|UAvatarBodyIdleAnimInstance)\b"
-  "local Windows drive path::[A-Za-z]:\\\\(Users|Epic|<ProjectName>|RMHLipSync|avatardirector|Code|repos)"
-  "private repo reference::github\.com/sgeraldes/(<ProjectName>|AvatarDirectorDemo)"
+  "local Windows drive path::[A-Za-z]:\\\\[A-Za-z0-9_]"
   "AWS access key id::AKIA[0-9A-Z]{16}"
-  "generic API-key assignment::(api[_-]?key|secret|token|password)[\"' ]*[:=][\"' ]*[A-Za-z0-9_\-]{16,}"
+  "generic secret assignment::(api[_-]?key|secret|token|password)[\"' ]*[:=][\"' ]*[A-Za-z0-9_\-]{16,}"
 )
 
-FAIL=0
-for entry in "${PATTERNS[@]}"; do
+for entry in "${STRUCTURAL[@]}"; do
   label="${entry%%::*}"
   rx="${entry##*::}"
-  # -I skip binary, -n line numbers, -E extended, -r recursive
   hits=$(grep -RInE "$rx" "${SCAN_PATHS[@]}" 2>/dev/null || true)
-  if [ -n "$hits" ]; then
-    echo "::error::Sanitization gate hit — $label"
-    echo "$hits"
-    echo
-    FAIL=1
-  fi
+  [ -n "$hits" ] && report "$label" "$hits"
 done
+
+# --- Specific needles (decoded from the base64 denylist; fixed-string, case-insensitive) ---
+if [ -f "$DENYLIST" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in ""|\#*) continue ;; esac
+    needle=$(printf '%s' "$line" | base64 -d 2>/dev/null) || continue
+    [ -z "$needle" ] && continue
+    hits=$(grep -RInIF -i -- "$needle" "${SCAN_PATHS[@]}" 2>/dev/null || true)
+    [ -n "$hits" ] && report "forbidden term (denylisted)" "$hits"
+  done < "$DENYLIST"
+else
+  echo "::warning::denylist file missing ($DENYLIST) — specific-term checks skipped."
+fi
 
 if [ "$FAIL" -ne 0 ]; then
   echo "Sanitization gate FAILED. The above must not appear in the public docs site."

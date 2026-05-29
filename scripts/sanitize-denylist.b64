@@ -1,0 +1,24 @@
+# Base64-encoded sanitization needles (one per line). Decoded at runtime by
+# scripts/sanitize-check.sh so the public repo never enumerates the sensitive
+# terms in plaintext. Plaintext list is kept in the internal docs archive.
+QmFzaWNQWA==
+Uk1ITGlwU3luY0RlbW8=
+TWluZGxhYnM=
+YlVzZUxvZ2dpbmdJblNoaXBwaW5n
+UmVxdWlyZXNVbmlxdWVCdWlsZEVudmlyb25tZW50
+VUF2YXRhckRpcmVjdG9yQ29tcG9uZW50
+VUF2YXRhck5ldHdvcmtNYW5hZ2Vy
+RlRDUExpc3RlbmVyV29ya2Vy
+Rk1pY3JvRXhwcmVzc2lvbkVuZ2luZQ==
+QUF2YXRhckRpcmVjdG9yQWN0b3I=
+VUF2YXRhckRlYnVnT3ZlcmxheVNwYXduZXI=
+RlBsdWdpblJlZmxlY3Rpb25CcmlkZ2U=
+VVByb2NlZHVyYWxBdWRpb0NhcHR1cmVDb21wb25lbnQ=
+RkFuaW1Ob2RlX0FwcGx5TUVDdXJ2ZXM=
+VUF2YXRhckhlYWRQb3N0UHJvY2Vzc0FuaW1JbnN0YW5jZQ==
+VUF2YXRhckJvZHlJZGxlQW5pbUluc3RhbmNl
+Z2l0aHViLmNvbS9zZ2VyYWxkZXMvQmFzaWNQWA==
+Z2l0aHViLmNvbS9zZ2VyYWxkZXMvQXZhdGFyRGlyZWN0b3JEZW1v
+YnVpbGRfbWFuYWdlcg==
+bGF1bmNoZXIucHk=
+c3luY190b18=
