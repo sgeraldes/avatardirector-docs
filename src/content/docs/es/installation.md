@@ -3,34 +3,29 @@ title: Instalación
 description: Cómo meter el plugin AvatarDirector en tu proyecto de Unreal.
 ---
 
-El plugin vive en `Plugins/AvatarDirector/` dentro de un proyecto de Unreal. Hay tres estrategias de instalación, todas válidas:
+El plugin se entrega como una carpeta `AvatarDirector` ya compilada que va dentro de `Plugins/` en un proyecto de Unreal Engine 5.7. Los binarios ya vienen compilados para la versión del motor soportada — no compilás el plugin vos, y no hace falta código C++ ni un compilador.
 
-## 1. Copia directa
+## 1. Copia directa (recomendado)
 
-Copia la carpeta `Plugins/AvatarDirector/` al directorio `Plugins/` de tu proyecto. Simple, autocontenido, fácil de auditar. Lo mejor cuando entregas un snapshot fijo.
+Copiá la carpeta `AvatarDirector` al directorio `Plugins/` de tu proyecto (creá `Plugins/` si no existe). Simple, autocontenido, fácil de auditar. Es el método estándar para la distribución compilada.
 
-## 2. Submódulo de git
+## 2. Carpeta compartida entre proyectos (opcional)
 
-Si mantienes el plugin en su propio repo, agrégalo como submódulo apuntando a `Plugins/AvatarDirector/`. Lo mejor cuando varios proyectos consumen actualizaciones del mismo upstream.
-
-## 3. Junction / symlink
-
-Para desarrollo activo entre dos proyectos (por ejemplo, un repo source-of-truth interno y un proyecto demo), un junction de directorio propaga los cambios en vivo. Lo mejor para flujos en una sola máquina.
+Si mantenés una sola copia de la carpeta del plugin para varios proyectos, podés apuntar cada `Plugins/AvatarDirector` a ella con un junction/symlink de directorio, o trackearla como submódulo de git. Es una comodidad opcional para setups multi-proyecto — la mayoría solo necesita la Estrategia 1.
 
 ## Después de instalar
 
-1. Añade `AvatarDirector` al array `Plugins` de tu `.uproject`, o actívalo desde el panel Plugins del editor.
-2. Verifica que los [plugins requeridos](/avatardirector-docs/es/prerequisites/#plugins-requeridos) también estén activados.
-3. Regenera los archivos de proyecto de Visual Studio.
-4. Compila el target Editor.
-5. Abre el proyecto, coloca un `AAvatarDirectorActor` en tu nivel (Patrón A), o haz que un GameMode lo spawee en runtime (Patrón B).
+1. Añadí `AvatarDirector` al array `Plugins` de tu `.uproject`, o activalo desde el panel **Plugins** del editor (Edit → Plugins) y reiniciá el editor.
+2. Verificá que los [plugins requeridos](/avatardirector-docs/es/prerequisites/#plugins-requeridos) también estén activados.
+3. Abrí el proyecto. Los binarios precompilados cargan automáticamente. Si el editor ofrece recompilar módulos faltantes, los binarios no están o están compilados para otra versión del motor — asegurate de tener el paquete que matchea tu build de Unreal Engine 5.7, en vez de intentar compilar (no se entrega código C++).
+4. Colocá un actor **AvatarDirector** en tu nivel (buscá "AvatarDirector" en el panel **Place Actors**) para un setup colocado en el nivel, o hacé que tu GameMode lo spawee en runtime. Ver los patrones de integración en tu kit para ambos enfoques.
 
 ## Verificar la instalación
 
 El plugin está bien cableado si:
 
-- `AvatarDirector.dll` (Editor) y/o `AvatarDirector.so/dylib/dll` (Runtime) aparecen en `Plugins/AvatarDirector/Binaries/`.
+- `AvatarDirector.dll` aparece en `Plugins/AvatarDirector/Binaries/Win64/` (Windows 64-bit es la plataforma soportada).
 - El listener TCP loguea `Listening on port 4500` al cargar el nivel.
 - Un backend que se conecta puede enviar un frame de audio y la boca del avatar se mueve.
 
-Para un sanity check end-to-end hay un smoke test stdlib-only en `Tools/smoke_test.py` dentro del árbol del plugin — córrelo contra una sesión PIE.
+Para un sanity check end-to-end, se incluye un smoke test stdlib-only (`smoke_test.py`) con la distribución del plugin — corrélo contra una sesión activa para ejercitar cada tipo de comando. Ver [Soporte § triage](/avatardirector-docs/es/reference/support/#1-before-opening-anything--quick-triage) para cómo usarlo.

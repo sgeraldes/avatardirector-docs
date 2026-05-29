@@ -24,7 +24,7 @@ ElevenLabs realtime streams default to MP3 / PCM 16 kHz / PCM 22050; **none of t
 
 For ElevenLabs specifically: pass `output_format=pcm_24000` or `pcm_22050` on the request, then resample in the backend with `numpy` / `scipy.signal.resample_poly` / `librosa.resample` / `audioresample` to 48 kHz before hitting the socket. Do **not** try to set ElevenLabs `output_format=pcm_48000` — that path is encoded-PCM, not raw, and behaves inconsistently across voices.
 
-If the format is wrong the avatar will either play garbled audio (rate mismatch) or produce no lip-sync (NaN trap inside the ONNX log-mel — the silence threshold catches obvious zero frames but not malformed PCM).
+If the format is wrong the avatar will either play garbled audio (rate mismatch) or produce no lip-sync. The format checker logs a compliance warning, but it cannot catch every variant of malformed PCM — verify with `ffprobe` (see §5).
 
 ---
 
@@ -117,7 +117,7 @@ If you're on dedicated single-tenant hardware, set `lipsync_chunk_size = 160`, `
 
 ### 3.4 Curve fine-tuning (live, no rebuild)
 
-These match the official "Fine-Tuning Lip Sync Behavior" recipe but folded into the plugin so you don't need to wire a Modify Curve AnimGraph node yourself.
+These let you scale the lip-sync output curves directly over TCP, without editing the AnimGraph in the editor — the plugin applies them after the generator writes each curve.
 
 | Key | Default | Range | What it does |
 |---|---|---|---|
@@ -203,4 +203,4 @@ If something here is unclear or you'd like additional coverage in the audit, fil
 
 ## 7. Build stamp
 
-These keys and defaults apply to AvatarDirector builds with the LS-013 / LS-014 tags or later. Earlier builds may be missing the curve scale knobs, ship `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, and lack the `LogAvatarCompliance` audit category entirely. Confirm by checking the build stamp in the debug overlay header row, or send `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` and watch the log — pre-LS-013 builds will not log a `config:` line for that key, and pre-LS-014 builds will not log under `LogAvatarCompliance`.
+These keys and defaults apply to current AvatarDirector builds (the curve-scale knobs and the `LogAvatarCompliance` audit category were added in the LS-013 / LS-014 builds). Much older builds may be missing the curve scale knobs, ship `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, and lack the audit category. Confirm which build you're on via the build stamp in the debug overlay header row, and cross-reference the [release notes](/avatardirector-docs/releases/ls015/). Quick check: send `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` and watch the log — builds without the knob won't log a `config:` line for that key.

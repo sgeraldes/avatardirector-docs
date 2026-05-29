@@ -24,7 +24,7 @@ Los streams realtime de ElevenLabs por defecto son MP3 / PCM 16 kHz / PCM 22050;
 
 Para ElevenLabs específicamente: pedí `output_format=pcm_24000` o `pcm_22050`, después resampleá en el backend con `numpy` / `scipy.signal.resample_poly` / `librosa.resample` / `audioresample` a 48 kHz antes del socket. **No** intentes setear `output_format=pcm_48000` — esa ruta es PCM encoded, no crudo, y se comporta inconsistente entre voces.
 
-Si el formato está mal, el avatar va a reproducir audio basura (rate mismatch) o no va a hacer lip-sync (NaN trap dentro del log-mel ONNX — el threshold de silencio atrapa frames de zero obvios pero no PCM malformado).
+Si el formato está mal, el avatar va a reproducir audio basura (rate mismatch) o no va a hacer lip-sync. El chequeo de formato loguea un warning de compliance, pero no atrapa todas las variantes de PCM malformado — verificá con `ffprobe` (ver §5).
 
 ---
 
@@ -117,7 +117,7 @@ En hardware dedicado de un solo tenant, seteá `lipsync_chunk_size = 160`, `lips
 
 ### 3.4 Fine-tuning de curvas (live, sin rebuild)
 
-Equivalen a la receta oficial "Fine-Tuning Lip Sync Behavior" pero plegada al plugin para que no tengas que cablear un nodo Modify Curve en el AnimGraph.
+Te dejan escalar las curvas de salida del lip-sync directamente por TCP, sin editar el AnimGraph en el editor — el plugin las aplica después de que el generador escribe cada curva.
 
 | Clave | Default | Rango | Qué hace |
 |---|---|---|---|
@@ -203,4 +203,4 @@ Si algo acá no está claro o querés cobertura adicional en la auditoría, abr�
 
 ## 7. Build stamp
 
-Estas claves y defaults aplican a builds de AvatarDirector con tags LS-013 / LS-014 o posterior. Builds anteriores pueden no tener las escalas de curvas, traer `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, y carecer enteramente de la categoría `LogAvatarCompliance`. Confirmalo mirando el build stamp en la fila header del overlay de depuración, o mandá `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` y mirá el log — builds pre-LS-013 no van a loguear una línea `config:` para esa clave, y builds pre-LS-014 no van a loguear bajo `LogAvatarCompliance`.
+Estas claves y defaults aplican a los builds actuales de AvatarDirector (las escalas de curvas y la categoría de auditoría `LogAvatarCompliance` se agregaron en los builds LS-013 / LS-014). Builds mucho más viejos pueden no tener las escalas de curvas, traer `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, y carecer de la categoría de auditoría. Confirmá en qué build estás mirando el build stamp en la fila header del overlay, y cruzá con las [notas de versión](/avatardirector-docs/es/releases/ls015/). Chequeo rápido: mandá `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` y mirá el log — los builds sin la escala no van a loguear una línea `config:` para esa clave.

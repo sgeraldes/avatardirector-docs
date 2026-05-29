@@ -25,8 +25,8 @@ const gestures: Array<[string, string, string]> = [
 		</h2>
 		<p class="m-0 mb-10 max-w-[640px] text-base leading-[1.65] text-ad-fog">
 			{t(
-				'Trigger named gestures by string. Sequence them, blend with talking-head animation, and override gaze targets mid-performance.',
-				'Dispará gestos por nombre. Secuenciálos, mezclá con la animación de habla y sobrescribí targets de mirada en plena actuación.'
+				'Trigger named gestures by string with an intensity multiplier. Sequence them and blend them with the talking-head animation in real time.',
+				'Dispará gestos por nombre con un multiplicador de intensidad. Secuenciálos y mezclálos con la animación de habla en tiempo real.'
 			)}
 		</p>
 
@@ -39,9 +39,9 @@ const gestures: Array<[string, string, string]> = [
 						<span class="size-2.5 rounded-full" style="background:#FFC857;"></span>
 						<span class="size-2.5 rounded-full" style="background:#7AE582;"></span>
 					</div>
-					<span class="font-mono text-[11px] text-ad-fog">cmd_gesture.json · Type 1</span>
+					<span class="font-mono text-[11px] text-ad-fog">cmd_anim_gesture.json · Type 1</span>
 				</div>
-				<pre class="m-0 overflow-auto p-5.5 font-mono leading-[1.7] text-white/85" style="font-size:13px;background:transparent;border:none;"><span style="color:var(--ad-fog)">{'{\n  '}</span><span style="color:var(--ad-cyan)">"type"</span><span style="color:var(--ad-fog)">{'    : '}</span><span style="color:var(--ad-mint)">"gesture"</span><span style="color:var(--ad-fog)">{',\n  '}</span><span style="color:var(--ad-cyan)">"name"</span><span style="color:var(--ad-fog)">{'    : '}</span><span style="color:var(--ad-mint)">"<span data-gesture-name>greet</span>"</span><span style="color:var(--ad-fog)">{',\n  '}</span><span style="color:var(--ad-cyan)">"blend"</span><span style="color:var(--ad-fog)">{'   : '}</span><span style="color:var(--ad-amber)">0.85</span><span style="color:var(--ad-fog)">{',\n  '}</span><span style="color:var(--ad-cyan)">"gaze"</span><span style="color:var(--ad-fog)">{'    : '}</span><span style="color:var(--ad-mint)">"camera"</span><span style="color:var(--ad-fog)">{',\n  '}</span><span style="color:var(--ad-cyan)">"queue"</span><span style="color:var(--ad-fog)">{'   : '}</span><span style="color:var(--ad-amber)">true</span><span style="color:var(--ad-fog)">{'\n}'}</span></pre>
+				<pre class="m-0 overflow-auto p-5.5 font-mono leading-[1.7] text-white/85" style="font-size:13px;background:transparent;border:none;"><span style="color:var(--ad-fog)">{'{\n  '}</span><span style="color:var(--ad-cyan)">"type"</span><span style="color:var(--ad-fog)">{'      : '}</span><span style="color:var(--ad-mint)">"anim_gesture"</span><span style="color:var(--ad-fog)">{',\n  '}</span><span style="color:var(--ad-cyan)">"name"</span><span style="color:var(--ad-fog)">{'      : '}</span><span style="color:var(--ad-mint)">"<span data-gesture-name>greet</span>"</span><span style="color:var(--ad-fog)">{',\n  '}</span><span style="color:var(--ad-cyan)">"intensity"</span><span style="color:var(--ad-fog)">{' : '}</span><span style="color:var(--ad-amber)">1.0</span><span style="color:var(--ad-fog)">{'\n}'}</span></pre>
 			</div>
 
 			<!-- Gesture list -->

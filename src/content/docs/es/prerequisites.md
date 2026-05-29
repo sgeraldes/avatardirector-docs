@@ -5,8 +5,8 @@ description: Versión del motor, plugins requeridos e integraciones opcionales.
 
 ## Motor
 
-- **Unreal Engine 5.7** — sirve tanto la build del Launcher como una build desde Source. El plugin se valida contra Launcher 5.7 (`BuildId 47537391`).
-- **Windows 64-bit** — el plugin se desarrolla y entrega contra Win64 primero. Otras plataformas hoy no están soportadas.
+- **Unreal Engine 5.7** — el plugin se distribuye como binarios compilados para Unreal Engine 5.7. Usá el paquete que matchea tu build de 5.7.
+- **Windows 64-bit** — el plugin se entrega para Win64. Otras plataformas hoy no están soportadas.
 
 ## Plugins requeridos
 
@@ -19,13 +19,12 @@ El runtime de lip-sync ML on-device viene **dentro de este plugin** — no requi
 
 ## Plugins opcionales
 
-Se detectan al construir el actor. Si no están, simplemente se omiten — nunca rompen la build.
+Cuando el plugin arranca, los detecta automáticamente. Si no están instalados, simplemente se omiten — nunca son obligatorios ni provocan un error.
 
 | Plugin | Efecto cuando está presente |
 |---|---|
-| `ZenBlink` | Activa parpadeo basado en el plugin automáticamente. |
+| `ZenBlink` | Activa liveness de parpadeo automáticamente. |
 | `ZenDyn` | Activa ruido dinámico de pose automáticamente. |
-| `OVRLipSync` | Modelo alternativo de lip-sync opt-in. Apagado por defecto; controlado por un switch en tiempo de compilación. |
 
 ## Del lado del backend
 

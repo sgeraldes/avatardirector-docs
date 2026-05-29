@@ -14,7 +14,7 @@ Una sola conexión de backend alimenta al avatar con todo lo que necesita. El pl
 
 - Comandos y audio TCP en el puerto `4500` (configurable con `-AvatarPort=N` en la línea de comandos del juego).
 - Audio PCM enviado al lip-sync ML on-device (ONNX en CPU, con modelo mood opcional).
-- 8 emociones × 22 microexpresiones × montages de gestos corporales, secuenciados por una sola máquina de estados.
+- 9 emociones × 31 microexpresiones (25 faciales + 6 gestos de cabeza) × montages de gestos corporales, secuenciados por una sola máquina de estados.
 - FSM de mirada autónoma más look-at explícito para comportamiento idle y conversacional.
 - Integración opcional con plugins compañeros (detectada automáticamente, oculta cuando no están).
 
@@ -31,4 +31,4 @@ Una sola conexión de backend alimenta al avatar con todo lo que necesita. El pl
 - **[Protocolo TCP](/avatardirector-docs/es/protocol/tcp/)** — formato de cable para todo lo que envía el backend.
 - **[Ajustes de lip-sync](/avatardirector-docs/es/protocol/lipsync-settings/)** — formato de audio obligatorio, framing y tunables para integradores TTS.
 - **[Ciclo de vida de la sesión](/avatardirector-docs/es/protocol/session-lifecycle/)** — cuándo empieza y termina una sesión, y qué le hace cada comando.
-- **[Notas de versión LS009](/avatardirector-docs/es/releases/ls009/)** — última actualización para clientes.
+- **[Notas de versión](/avatardirector-docs/es/releases/ls015/)** — qué cambió en los últimos builds.

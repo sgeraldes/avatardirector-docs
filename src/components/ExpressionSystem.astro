@@ -6,14 +6,15 @@ const { lang } = Astro.props;
 const t = (en: string, es: string) => (lang === 'es' ? es : en);
 
 const emotions = [
-	{ key: 'neutral',  label: t('Neutral',  'Neutral'),  color: '#A1A6B2', value: 0.42 },
-	{ key: 'joy',      label: t('Joy',      'Alegría'),  color: '#FFC857', value: 0.78 },
-	{ key: 'sadness',  label: t('Sadness',  'Tristeza'), color: '#6C5CFF', value: 0.10 },
-	{ key: 'anger',    label: t('Anger',    'Enojo'),    color: '#FF6B6B', value: 0.05 },
-	{ key: 'fear',     label: t('Fear',     'Miedo'),    color: '#7AE582', value: 0.18 },
-	{ key: 'surprise', label: t('Surprise', 'Sorpresa'), color: '#00D1FF', value: 0.55 },
-	{ key: 'disgust',  label: t('Disgust',  'Disgusto'), color: '#9B7AFA', value: 0.02 },
-	{ key: 'trust',    label: t('Trust',    'Confianza'),color: '#FF9560', value: 0.66 },
+	{ key: 'neutral',   label: t('Neutral',   'Neutral'),   color: '#A1A6B2', value: 0.42 },
+	{ key: 'happy',     label: t('Happy',     'Feliz'),     color: '#FFC857', value: 0.78 },
+	{ key: 'sad',       label: t('Sad',       'Triste'),    color: '#6C5CFF', value: 0.10 },
+	{ key: 'angry',     label: t('Angry',     'Enojado'),   color: '#FF6B6B', value: 0.05 },
+	{ key: 'fearful',   label: t('Fearful',   'Temeroso'),  color: '#7AE582', value: 0.18 },
+	{ key: 'surprised', label: t('Surprised', 'Sorprendido'),color: '#00D1FF', value: 0.55 },
+	{ key: 'disgusted', label: t('Disgusted', 'Disgustado'),color: '#9B7AFA', value: 0.02 },
+	{ key: 'thinking',  label: t('Thinking',  'Pensativo'), color: '#5FB0C9', value: 0.34 },
+	{ key: 'excited',   label: t('Excited',   'Entusiasmado'),color: '#FF9560', value: 0.66 },
 ];
 ---
 
@@ -23,7 +24,7 @@ const emotions = [
 			<div>
 				<div class="text-[11px] font-semibold tracking-[0.12em] text-ad-cyan uppercase">{t('Expression system', 'Sistema de expresiones')}</div>
 				<h2 class="ad-display mt-3 mb-3 text-white" style="font-size:36px;font-weight:700;">
-					{t('8 emotions ×', '8 emociones ×')} <span class="ad-grad-text">{t('22 microexpressions.', '22 microexpresiones.')}</span>
+					{t('9 emotions ×', '9 emociones ×')} <span class="ad-grad-text">{t('31 microexpressions.', '31 microexpresiones.')}</span>
 				</h2>
 				<p class="m-0 text-base leading-[1.65] text-ad-fog">
 					{t(
@@ -74,9 +75,9 @@ const emotions = [
 
 				<!-- Microexpression dot grid (22) -->
 				<div class="border-t border-white/[0.06] pt-4.5">
-					<div class="mb-3 text-[11px] font-semibold tracking-[0.12em] text-ad-fog uppercase">{t('Microexpressions · 22 channels', 'Microexpresiones · 22 canales')}</div>
+					<div class="mb-3 text-[11px] font-semibold tracking-[0.12em] text-ad-fog uppercase">{t('Microexpressions · 31 channels', 'Microexpresiones · 31 canales')}</div>
 					<div class="flex flex-wrap gap-2" data-micro-grid>
-						{Array.from({ length: 22 }).map((_, i) => (
+						{Array.from({ length: 31 }).map((_, i) => (
 							<span class="size-3 rounded-full" data-micro-dot={i}
 							      style="background:rgba(255,255,255,0.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.05);transition:background 0.15s;"></span>
 						))}
@@ -109,7 +110,7 @@ const emotions = [
 			valueEl.textContent = e.value.toFixed(2);
 			valueEl.style.color = e.color;
 			dots.forEach((dot, idx) => {
-				const lit = (idx * 7 + i * 3) % 22 < 9;
+				const lit = (idx * 7 + i * 3) % 31 < 12;
 				dot.style.background = lit ? e.color : 'rgba(255,255,255,0.06)';
 				dot.style.boxShadow = lit ? `0 0 10px ${e.color}66, inset 0 0 0 1px rgba(255,255,255,0.1)` : 'inset 0 0 0 1px rgba(255,255,255,0.05)';
 			});
