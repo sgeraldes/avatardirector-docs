@@ -31,4 +31,3 @@ A single backend connection feeds the avatar everything it needs. The plugin mar
 - **[TCP protocol](/avatardirector-docs/protocol/tcp/)** — wire format for everything the backend sends.
 - **[Lip-sync settings](/avatardirector-docs/protocol/lipsync-settings/)** — required audio format, framing, and tunables for TTS integrators.
 - **[Session lifecycle](/avatardirector-docs/protocol/session-lifecycle/)** — when sessions start, end, and what each command does to them.
-- **[Release notes](/avatardirector-docs/releases/ls015/)** — what changed in the latest builds.

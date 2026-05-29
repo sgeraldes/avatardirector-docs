@@ -72,14 +72,6 @@ export default defineConfig({
 						{ label: 'Compliance audit', translations: { es: 'Auditoría de compliance' }, slug: 'reference/compliance-audit' },
 					],
 				},
-				{
-					label: 'Release notes',
-					translations: { es: 'Notas de versión' },
-					items: [
-						{ label: 'LS015 — Liveness & Tuning Update', translations: { es: 'LS015 — Actualización de liveness y tuning' }, slug: 'releases/ls015' },
-						{ label: 'LS009 — Session persistence & mouth gate', translations: { es: 'LS009 — Persistencia de sesión y mouth gate' }, slug: 'releases/ls009' },
-					],
-				},
 			],
 		}),
 		sitemap(),

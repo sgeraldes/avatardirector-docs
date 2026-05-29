@@ -158,7 +158,7 @@ Then drive `lipsync_mood` from your conversation-state machine (matching the ava
 |---|---|---|
 | Audio plays, mouth frozen. | PCM format wrong (rate, channels, bit depth) or first chunks all-zero. | Verify §1 with `ffprobe`. Skip leading silence on the backend. |
 | Audio plays, mouth lags by ~1 s, then catches up. | Backend is sending faster than wall-clock — clock skew or wrong resample rate. | Check `[Audio]` warning panel; verify your resampler output rate. |
-| Mouth motion fine for first 2-3 sentences, then stalls. | Pre-LS-012 build (generator reuse + ONNX hidden-state corruption). | Update to the LS-012+ avatar build. |
+| Mouth motion fine for first 2-3 sentences, then stalls. | Older build (generator reuse + ONNX hidden-state corruption). | Update to the current avatar build. |
 | Mouth too open on every loud syllable. | Default jaw scale = 1.0 + Mood model. | `lipsync_jaw_open_scale = 0.9`. |
 | Tongue looks distracting at portrait Pixel Streaming distance. | Default tongue scale = 1.0. | `lipsync_tongue_out_scale = 0.8`. |
 | `[LipSync] Generator rebuilt — settings changed` keeps appearing. | You're toggling `lipsync_model_mode` / `lipsync_optimization` / `lipsync_intra_threads` / `lipsync_inter_threads` mid-session. | Set those once on session start; only the live keys (`lipsync_mood*`, `lipsync_chunk_size`, the scale knobs) are meant for runtime tuning. |
@@ -203,4 +203,4 @@ If something here is unclear or you'd like additional coverage in the audit, fil
 
 ## 7. Build stamp
 
-These keys and defaults apply to current AvatarDirector builds (the curve-scale knobs and the `LogAvatarCompliance` audit category were added in the LS-013 / LS-014 builds). Much older builds may be missing the curve scale knobs, ship `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, and lack the audit category. Confirm which build you're on via the build stamp in the debug overlay header row, and cross-reference the [release notes](/avatardirector-docs/releases/ls015/). Quick check: send `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` and watch the log — builds without the knob won't log a `config:` line for that key.
+These keys and defaults apply to current AvatarDirector builds. Much older builds may be missing the curve-scale knobs, ship `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, and lack the `LogAvatarCompliance` audit category. Confirm which build you're on via the build stamp in the debug overlay header row. Quick check: send `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` and watch the log — builds without the knob won't log a `config:` line for that key.

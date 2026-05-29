@@ -31,4 +31,3 @@ Una sola conexión de backend alimenta al avatar con todo lo que necesita. El pl
 - **[Protocolo TCP](/avatardirector-docs/es/protocol/tcp/)** — formato de cable para todo lo que envía el backend.
 - **[Ajustes de lip-sync](/avatardirector-docs/es/protocol/lipsync-settings/)** — formato de audio obligatorio, framing y tunables para integradores TTS.
 - **[Ciclo de vida de la sesión](/avatardirector-docs/es/protocol/session-lifecycle/)** — cuándo empieza y termina una sesión, y qué le hace cada comando.
-- **[Notas de versión](/avatardirector-docs/es/releases/ls015/)** — qué cambió en los últimos builds.

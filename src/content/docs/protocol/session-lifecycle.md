@@ -35,7 +35,7 @@ Every utterance is bracketed by a "lip-sync session" — the lifetime during whi
 
 Cases 3 and 4 are the natural-end paths: while in `Speaking`, the engine measures `TimeSinceLastAudio`, and once it passes `SilenceTimeoutSeconds` (default 2.0 s), the state machine drops to `Idle` and the session closes. Case 5 is the only backend-driven teardown.
 
-**Why destroy the ONNX between utterances at all?** Hidden state from utterance N can leak phoneme bias into the first ~100 ms of utterance N+1. The generator is cheap to rebuild (one model load, sub-100 ms warmup) and the freshness is worth the cost. Long-lived sessions also drift in observable ways under specific edge cases — the LS-009 stutter incident in field reports was traceable to stale ONNX state interacting with rapid emotion commands, and the fix was to make sure the destroy paths actually fire.
+**Why destroy the ONNX between utterances at all?** Hidden state from utterance N can leak phoneme bias into the first ~100 ms of utterance N+1. The generator is cheap to rebuild (one model load, sub-100 ms warmup) and the freshness is worth the cost. Long-lived sessions also drift in observable ways under specific edge cases — a field-reported stutter incident was traceable to stale ONNX state interacting with rapid emotion commands, and the fix was to make sure the destroy paths actually fire.
 
 So in practice: every utterance gets its own ONNX session, the session is closed deterministically, and the next utterance starts clean. The backend rarely needs to manage this — only when overriding the natural lifecycle.
 
@@ -184,7 +184,7 @@ sock.send(make_packet(1, json.dumps({"type": "reset"}).encode("utf-8")))
 
 This is the recovery hatch. If something goes wrong during a long-running session — visible mouth lag, stuck emotion, wrong gaze, frozen gesture — full `reset` is the deterministic way to get back to a known-good state. It zeroes every channel and drives to Idle. The next command starts from a clean slate.
 
-The LS-009 incident is the canonical case study. Field reports described the avatar's mouth becoming sluggish during long Shipping sessions with rapid emotion traffic. The user-side mitigation was a manual `stop → reset → emotion:neutral` triplet, which immediately restored normal behavior. The engine fix (LS-009 series) eliminated the underlying cause, but the recovery hatch remains valid for any future class of issues.
+A canonical case study: field reports once described the avatar's mouth becoming sluggish during long Shipping sessions with rapid emotion traffic. The user-side mitigation was a manual `stop → reset → emotion:neutral` triplet, which immediately restored normal behavior. The underlying cause was fixed in the engine, but the recovery hatch remains valid for any future class of issues.
 
 **You should not need this often.** If your backend is sending `reset` more than once per minute under normal load, something is wrong upstream — investigate before adding the workaround. The healthy steady-state is: silence-timeout closes sessions automatically, your backend rarely sends `reset` at all.
 

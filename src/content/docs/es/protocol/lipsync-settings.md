@@ -158,7 +158,7 @@ Después manejá `lipsync_mood` desde tu máquina de estado de conversación (ma
 |---|---|---|
 | Audio se escucha, boca congelada. | Formato PCM mal (rate, canales, bit depth) o primeros chunks todo zeros. | Verificá §1 con `ffprobe`. Saltá silencio inicial en el backend. |
 | Audio se escucha, boca atrasa ~1 s y después se pone al día. | Backend mandando más rápido que wall-clock — clock skew o rate de resampleo errado. | Mirá el panel de warnings `[Audio]`; verificá el rate de salida del resampler. |
-| Boca anda 2-3 oraciones bien, después se traba. | Build pre-LS-012 (reúso de generador + corrupción de hidden state ONNX). | Actualizá a build LS-012+. |
+| Boca anda 2-3 oraciones bien, después se traba. | Build vieja (reúso de generador + corrupción de hidden state ONNX). | Actualizá al build actual. |
 | Boca muy abierta en cada sílaba fuerte. | Jaw scale default = 1.0 + modelo Mood. | `lipsync_jaw_open_scale = 0.9`. |
 | Lengua distrae a distancia portrait de Pixel Streaming. | Tongue scale default = 1.0. | `lipsync_tongue_out_scale = 0.8`. |
 | `[LipSync] Generator rebuilt — settings changed` aparece seguido. | Estás togleando `lipsync_model_mode` / `lipsync_optimization` / `lipsync_intra_threads` / `lipsync_inter_threads` a mitad de sesión. | Seteá esas una vez al iniciar; sólo las claves live (`lipsync_mood*`, `lipsync_chunk_size`, las escalas) están pensadas para tuning en runtime. |
@@ -203,4 +203,4 @@ Si algo acá no está claro o querés cobertura adicional en la auditoría, abr�
 
 ## 7. Build stamp
 
-Estas claves y defaults aplican a los builds actuales de AvatarDirector (las escalas de curvas y la categoría de auditoría `LogAvatarCompliance` se agregaron en los builds LS-013 / LS-014). Builds mucho más viejos pueden no tener las escalas de curvas, traer `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, y carecer de la categoría de auditoría. Confirmá en qué build estás mirando el build stamp en la fila header del overlay, y cruzá con las [notas de versión](/avatardirector-docs/es/releases/ls015/). Chequeo rápido: mandá `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` y mirá el log — los builds sin la escala no van a loguear una línea `config:` para esa clave.
+Estas claves y defaults aplican a los builds actuales de AvatarDirector. Builds mucho más viejos pueden no tener las escalas de curvas, traer `lipsync_chunk_size = 160` / `lipsync_lookahead_ms = 100`, y carecer de la categoría de auditoría `LogAvatarCompliance`. Confirmá en qué build estás mirando el build stamp en la fila header del overlay. Chequeo rápido: mandá `{"type":"config","key":"lipsync_jaw_open_scale","value":1.0}` y mirá el log — los builds sin la escala no van a loguear una línea `config:` para esa clave.

@@ -35,7 +35,7 @@ Cada enunciado está enmarcado por una "sesión de lip-sync" — la duración du
 
 Los casos 3 y 4 son las rutas de cierre natural: estando en `Speaking`, el motor mide `TimeSinceLastAudio`, y cuando supera `SilenceTimeoutSeconds` (default 2.0 s), la máquina de estados cae a `Idle` y la sesión cierra. El caso 5 es el único teardown manejado por el backend.
 
-**¿Por qué destruir el ONNX entre enunciados?** El hidden state del enunciado N puede filtrar sesgo de fonemas a los primeros ~100 ms del enunciado N+1. El generador es barato de reconstruir (una carga de modelo, warmup sub-100 ms) y la frescura vale el costo. Sesiones long-lived también drift en formas observables bajo edge cases específicos — el incidente de stutter LS-009 reportado en el campo se trazó a estado ONNX viejo interactuando con comandos rápidos de emoción, y el fix fue asegurarse de que las rutas de destroy efectivamente disparen.
+**¿Por qué destruir el ONNX entre enunciados?** El hidden state del enunciado N puede filtrar sesgo de fonemas a los primeros ~100 ms del enunciado N+1. El generador es barato de reconstruir (una carga de modelo, warmup sub-100 ms) y la frescura vale el costo. Sesiones long-lived también drift en formas observables bajo edge cases específicos — un incidente de stutter reportado en el campo se trazó a estado ONNX viejo interactuando con comandos rápidos de emoción, y el fix fue asegurarse de que las rutas de destroy efectivamente disparen.
 
 Entonces en la práctica: cada enunciado tiene su propia sesión ONNX, la sesión cierra deterministicamente, y el siguiente enunciado arranca limpio. El backend rara vez necesita manejar esto — sólo cuando se quiere overridear el ciclo natural.
 
@@ -184,7 +184,7 @@ sock.send(make_packet(1, json.dumps({"type": "reset"}).encode("utf-8")))
 
 Esta es la escotilla de recuperación. Si algo sale mal durante una sesión larga — lag visible de boca, emoción atorada, gaze incorrecta, gesto congelado — `reset` full es la forma determinista de volver a un estado known-good. Zerea cada canal y lleva a Idle. El siguiente comando arranca de cero.
 
-El incidente LS-009 es el caso de estudio canónico. Reportes de campo describían que la boca del avatar se ponía lenta durante sesiones largas de Shipping con tráfico rápido de emociones. La mitigación del lado del usuario era un triplete manual `stop → reset → emotion:neutral`, que restauraba inmediatamente el comportamiento normal. El fix de motor (serie LS-009) eliminó la causa subyacente, pero la escotilla de recuperación sigue válida para cualquier clase futura de issues.
+Un caso de estudio canónico: reportes de campo describían que la boca del avatar se ponía lenta durante sesiones largas de Shipping con tráfico rápido de emociones. La mitigación del lado del usuario era un triplete manual `stop → reset → emotion:neutral`, que restauraba inmediatamente el comportamiento normal. La causa subyacente se arregló en el motor, pero la escotilla de recuperación sigue válida para cualquier clase futura de issues.
 
 **No deberías necesitar esto seguido.** Si tu backend está mandando `reset` más de una vez por minuto en carga normal, algo anda mal upstream — investigá antes de meter el workaround. El steady-state sano es: el silence-timeout cierra sesiones automáticamente, tu backend casi nunca manda `reset`.
 
